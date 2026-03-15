@@ -1,0 +1,20 @@
+# Виртуальные окружения
+venv/
+.env/
+.env
+
+# Артефакты и кеши Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# IDE и редакторы
+.vscode/
+.idea/
+*.iml
+
+# Системные файлы
+.DS_Store
+Thumbs.db
