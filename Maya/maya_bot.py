@@ -5,8 +5,8 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 
-print("DEBUG TOKEN =", os.getenv("TELEGRAM_BOT_TOKEN"))
-print("DEBUG CHAT_ID =", os.getenv("CHAT_ID"))
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
+CHAT_ID = os.getenv("CHAT_ID", "")
 
 import asyncio
 import logging
@@ -515,6 +515,13 @@ if __name__ == "__main__":
         asyncio.get_event_loop()
     except RuntimeError:
         asyncio.set_event_loop(asyncio.new_event_loop())
+
+    if __name__ == "__main__":
+    import sys
+
+    if len(sys.argv) >= 3:
+        os.environ["TELEGRAM_BOT_TOKEN"] = sys.argv[1]
+        os.environ["CHAT_ID"] = sys.argv[2]
 
     bot = MayaCryptoBot()
     bot.run()
